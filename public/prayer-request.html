@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prayer Request — Shepherd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card" style="max-width:480px;">
+    <div class="auth-brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" fill="#1F3A5F"/>
+        <path d="M20 9c-3 4-6 6-6 11a6 6 0 0 0 12 0c0-5-3-7-6-11Z" fill="#D9A441"/>
+      </svg>
+      <span class="auth-brand-text">Shepherd<em>.</em></span>
+    </div>
+    <h1 class="auth-title">Share a prayer request</h1>
+    <p class="auth-sub" data-church-name>We'd love to pray with you.</p>
+
+    <div class="alert alert-error" id="formError"></div>
+    <div class="alert alert-success" id="formSuccess">Thank you — your request has been sent to the church team.</div>
+
+    <form id="prayerForm">
+      <div class="field">
+        <label for="pf_name">Your name</label>
+        <input id="pf_name" required placeholder="Your full name">
+      </div>
+      <div class="field">
+        <label for="pf_request">Your request</label>
+        <textarea id="pf_request" required placeholder="Share what's on your heart…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-accent btn-block" id="submitBtn">Send request</button>
+    </form>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script>
+  const form = document.getElementById('prayerForm');
+  const errorBox = document.getElementById('formError');
+  const successBox = document.getElementById('formSuccess');
+  const submitBtn = document.getElementById('submitBtn');
+
+  loadConfig();
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.style.display = 'none';
+    successBox.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    try {
+      const res = await fetch('/api/prayers', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('pf_name').value,
+          request: document.getElementById('pf_request').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not send your request.');
+      successBox.style.display = 'block';
+      form.reset();
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.style.display = 'block';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send request';
+    }
+  });
+</script>
+</body>
+</html>

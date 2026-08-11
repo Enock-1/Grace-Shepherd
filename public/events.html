@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events — Shepherd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" fill="#1F3A5F"/>
+        <path d="M20 9c-3 4-6 6-6 11a6 6 0 0 0 12 0c0-5-3-7-6-11Z" fill="#D9A441"/>
+      </svg>
+      <div>
+        <div class="brand-text">Shepherd<em>.</em></div>
+        <div class="brand-sub" data-church-name>Church Management</div>
+      </div>
+    </div>
+    <nav>
+      <div class="nav-label">Overview</div>
+      <a class="nav-item" href="/dashboard.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-item" href="/members.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.4 3-5 5.5-5s4.9 1.6 5.5 5"/><circle cx="17" cy="9" r="2.4"/></svg>
+        <span>Members</span>
+      </a>
+      <a class="nav-item" href="/giving.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v6c0 1.6 3.6 3 8 3s8-1.4 8-3V7"/></svg>
+        <span>Giving</span>
+      </a>
+      <a class="nav-item active" href="/events.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></svg>
+        <span>Events</span>
+      </a>
+      <a class="nav-item" href="/prayers.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3c-2 3-6 6-6 10a6 6 0 0 0 12 0c0-4-4-7-6-10Z"/></svg>
+        <span>Prayer Requests</span>
+      </a>
+      <div class="nav-label">System</div>
+      <a class="nav-item" href="/settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 13a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+  </aside>
+
+  <div>
+    <header class="topbar">
+      <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+      <div style="flex:1;"></div>
+      <div class="topbar-right">
+        <button class="icon-btn" id="logoutBtn" title="Sign out">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 5H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h4M16 16l4-4-4-4M20 12H9"/></svg>
+        </button>
+        <div style="position:relative;">
+          <button class="avatar" id="avatarBtn" data-user-initials>--</button>
+          <div class="dropdown" id="userMenu">
+            <div style="padding:8px 10px 4px;">
+              <strong data-user-name style="display:block; font-size:13px;">…</strong>
+              <span data-user-role style="font-size:11px; color:var(--slate); text-transform:capitalize;">…</span>
+            </div>
+            <a class="dropdown-item" href="/settings.html">Settings</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="content">
+      <div class="wrap-inner">
+        <div class="hero-row">
+          <div>
+            <span class="eyebrow">Calendar</span>
+            <h1 class="hero-greeting">Events</h1>
+            <p class="hero-sub">Services, programs and everything on the calendar.</p>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-title"><h2 style="margin:0; font-size:1.05rem;">Add an event</h2></div>
+          <div class="alert alert-error" id="eventError"></div>
+          <form id="eventForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="e_title">Title</label>
+                <input id="e_title" required placeholder="Baptism Sunday">
+              </div>
+              <div class="field">
+                <label for="e_date">Date &amp; time</label>
+                <input id="e_date" type="datetime-local" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="e_location">Location</label>
+              <input id="e_location" placeholder="Main auditorium">
+            </div>
+            <div class="field">
+              <label for="e_description">Description</label>
+              <textarea id="e_description" placeholder="Details for the church calendar…"></textarea>
+            </div>
+            <button type="submit" class="btn btn-accent">+ Add event</button>
+          </form>
+        </section>
+
+        <section class="panel">
+          <div class="panel-title"><h2 style="margin:0; font-size:1.05rem;">All events</h2></div>
+          <div id="eventList"><div class="empty-state">Loading…</div></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+<script>
+  const eventError = document.getElementById('eventError');
+
+  function renderEvents(events) {
+    const list = document.getElementById('eventList');
+    if (!events.length) {
+      list.innerHTML = '<div class="empty-state">No events yet — add one above.</div>';
+      return;
+    }
+    list.innerHTML = events.map(ev => `
+      <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:1rem; padding:.9rem 0; border-top:1px solid var(--line);">
+        <div>
+          <strong style="font-family:var(--font-display); font-size:1rem;">${escapeHtml(ev.title)}</strong>
+          <div style="font-size:.8rem; color:var(--slate); margin-top:2px;">${escapeHtml(ev.location || '')}</div>
+          ${ev.description ? `<p style="font-size:.82rem; margin:.4rem 0 0;">${escapeHtml(ev.description)}</p>` : ''}
+        </div>
+        <div style="text-align:right; flex:none;">
+          <div style="font-family:var(--font-mono); font-size:.8rem; color:var(--forest);">${new Date(ev.date).toLocaleString('en-GH', { dateStyle:'medium', timeStyle:'short' })}</div>
+          <button class="btn-danger-ghost" style="margin-top:.4rem;" data-delete="${ev.id}">Delete</button>
+        </div>
+      </div>
+    `).join('');
+
+    list.querySelectorAll('[data-delete]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        if (!confirm('Delete this event?')) return;
+        await api(`/api/events/${btn.dataset.delete}`, { method: 'DELETE' });
+        loadEvents();
+      });
+    });
+  }
+
+  async function loadEvents() {
+    try {
+      const { events } = await api('/api/events');
+      renderEvents(events);
+    } catch (err) {
+      console.error(err);
+    }
+  }
+
+  document.getElementById('eventForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    eventError.style.display = 'none';
+    try {
+      await api('/api/events', {
+        method: 'POST',
+        body: {
+          title: document.getElementById('e_title').value,
+          date: new Date(document.getElementById('e_date').value).toISOString(),
+          location: document.getElementById('e_location').value,
+          description: document.getElementById('e_description').value
+        }
+      });
+      e.target.reset();
+      loadEvents();
+    } catch (err) {
+      eventError.textContent = err.message;
+      eventError.style.display = 'block';
+    }
+  });
+
+  document.addEventListener('DOMContentLoaded', loadEvents);
+</script>
+</body>
+</html>

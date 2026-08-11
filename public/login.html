@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Shepherd</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none">
+        <circle cx="20" cy="20" r="19" fill="#1F3A5F"/>
+        <path d="M20 9c-3 4-6 6-6 11a6 6 0 0 0 12 0c0-5-3-7-6-11Z" fill="#D9A441"/>
+      </svg>
+      <span class="auth-brand-text">Shepherd<em>.</em></span>
+    </div>
+
+    <h1 class="auth-title">Welcome back</h1>
+    <p class="auth-sub" data-church-name>Sign in to manage your church.</p>
+
+    <div class="alert alert-error" id="formError"></div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" required autocomplete="email" placeholder="pastor@yourchurch.org">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-accent btn-block" id="submitBtn">Sign in</button>
+    </form>
+
+    <div class="auth-foot" id="registerLink" style="display:none;">
+      No admin account yet? <a href="/register.html">Create the first account</a>
+    </div>
+
+    <div class="auth-demo-note">
+      This is a real, working login backed by a database on the server —
+      accounts you create actually persist. There is no demo password.
+    </div>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const errorBox = document.getElementById('formError');
+  const submitBtn = document.getElementById('submitBtn');
+  const registerLink = document.getElementById('registerLink');
+
+  // If no admin account exists yet, point the user to registration instead
+  // of letting them try to log in to nothing.
+  fetch('/api/auth/setup-status').then(r => r.json()).then(({ needsSetup }) => {
+    if (needsSetup) {
+      registerLink.style.display = 'block';
+      errorBox.style.display = 'block';
+      errorBox.className = 'alert alert-success';
+      errorBox.style.display = 'block';
+      errorBox.textContent = 'No account exists yet — create the first admin account to get started.';
+    }
+  }).catch(() => {});
+
+  // Populate the church name from the server config.
+  fetch('/api/config').then(r => r.json()).then(cfg => {
+    document.querySelectorAll('[data-church-name]').forEach(el => {
+      el.textContent = `Sign in to manage ${cfg.churchName}.`;
+    });
+  }).catch(() => {});
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    errorBox.style.display = 'none';
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Signing in…';
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        credentials: 'include',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: document.getElementById('email').value,
+          password: document.getElementById('password').value
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not sign in.');
+      window.location.href = '/dashboard.html';
+    } catch (err) {
+      errorBox.className = 'alert alert-error';
+      errorBox.textContent = err.message;
+      errorBox.style.display = 'block';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Sign in';
+    }
+  });
+</script>
+</body>
+</html>

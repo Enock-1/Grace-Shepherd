@@ -1,0 +1,64 @@
+{
+  "users": [
+    {
+      "id": "7bc91fecec025aa1f9",
+      "createdAt": "2026-08-11T22:34:15.060Z",
+      "name": "Enock Kyei Nketsiah",
+      "email": "enockkyeketsiah@gmail.com",
+      "passwordHash": "$2a$10$6zGFtdBNvdDwCXEM5GzB7ejbmNhHit0Arv3FF/38zpF9ZXtzfNPJi",
+      "role": "admin"
+    },
+    {
+      "id": "bf181a8fad5eb454ea",
+      "createdAt": "2026-08-11T22:57:08.056Z",
+      "name": "John Mensah",
+      "email": "john@gmail.com",
+      "passwordHash": "$2a$10$hXsWrO3WVC0HAqdpoBehnO0iFZEZPvtCLUTmcISMmRtxXN.lS5Cbi",
+      "role": "staff"
+    }
+  ],
+  "members": [
+    {
+      "id": "c5d938933d1149d7ff",
+      "createdAt": "2026-08-11T22:41:48.267Z",
+      "name": "Prince Yeboah",
+      "email": "princeyeboah@gmail.com",
+      "phone": "0245768485",
+      "ministry": "Choir",
+      "status": "active"
+    }
+  ],
+  "giving": [
+    {
+      "id": "0e153259d66de5c1f6",
+      "createdAt": "2026-08-11T22:42:51.666Z",
+      "donorName": "Stephen",
+      "amount": 300,
+      "currency": "GHS",
+      "fund": "Tithe",
+      "method": "Mobile Money",
+      "date": "2026-08-11T00:00:00.000Z",
+      "note": "",
+      "recordedBy": "Enock Kyei Nketsiah"
+    }
+  ],
+  "events": [
+    {
+      "id": "cd1568ae1aee71e40c",
+      "createdAt": "2026-08-11T22:39:48.918Z",
+      "title": "Choir rehearsals",
+      "date": "2026-08-12T23:37:00.000Z",
+      "location": "Main Auditorium",
+      "description": "Don't miss out this session"
+    },
+    {
+      "id": "280312972892fc25ea",
+      "createdAt": "2026-08-11T23:01:52.507Z",
+      "title": "Offering",
+      "date": "2026-08-11T23:02:00.000Z",
+      "location": "Main Auditorium",
+      "description": "Offering for the building"
+    }
+  ],
+  "prayerRequests": []
+}
